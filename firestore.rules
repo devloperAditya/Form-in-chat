@@ -1,0 +1,36 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Sessions are readable/writable only by the same authenticated user
+    match /sessions/{sessionId} {
+      // Allow read/write if user owns the session
+      allow read, write: if request.auth != null && request.auth.uid == resource.data.userId;
+      
+      // Deny reads/writes after TTL expiry
+      allow read: if resource.data.ttlExpiresAt != null && resource.data.ttlExpiresAt > request.time;
+      allow write: if resource.data.ttlExpiresAt != null && resource.data.ttlExpiresAt > request.time;
+      
+      // Subcollection: messages
+      match /messages/{messageId} {
+        allow read, write: if request.auth != null && request.auth.uid == get(/databases/$(database)/documents/sessions/$(sessionId)).data.userId;
+      }
+      
+      // Subcollection: slots
+      match /slots/{slotName} {
+        allow read, write: if request.auth != null && request.auth.uid == get(/databases/$(database)/documents/sessions/$(sessionId)).data.userId;
+        
+        // Validate slot structure
+        allow write: if request.resource.data.keys().hasAll(['name', 'type', 'value', 'confidence', 'ts'])
+          && request.resource.data.name is string
+          && request.resource.data.type is string
+          && request.resource.data.confidence is number
+          && request.resource.data.ts is timestamp;
+      }
+    }
+    
+    // Deny all other reads/writes
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "form-in-chat-shared",
+  "version": "1.0.0",
+  "private": true,
+  "main": "zodTypes.ts",
+  "dependencies": {
+    "zod": "^3.22.4"
+  }
+}

@@ -1,0 +1,180 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply antialiased;
+  }
+  
+  body {
+    @apply bg-gradient-to-br from-slate-50 via-purple-50/30 to-orange-50/20 text-slate-900;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  .focus-ring {
+    @apply focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2 transition-all duration-200;
+  }
+  
+  .focus-ring-soft {
+    @apply focus:outline-none focus:ring-2 focus:ring-purple-300 focus:ring-offset-1 transition-all duration-200;
+  }
+  
+  /* Custom scrollbar with unique colors */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-track {
+    @apply bg-purple-50/50 rounded-full;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-gradient-to-b from-purple-400 to-purple-500 rounded-full hover:from-purple-500 hover:to-purple-600 transition-all duration-200;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+  
+  /* Unique shadow styles */
+  .shadow-unique {
+    box-shadow: 
+      0 4px 6px -1px rgba(139, 92, 246, 0.1),
+      0 2px 4px -1px rgba(139, 92, 246, 0.06),
+      0 0 0 1px rgba(139, 92, 246, 0.05);
+  }
+  
+  .shadow-unique-lg {
+    box-shadow: 
+      0 20px 25px -5px rgba(139, 92, 246, 0.1),
+      0 10px 10px -5px rgba(139, 92, 246, 0.04),
+      0 0 0 1px rgba(139, 92, 246, 0.05);
+  }
+  
+  .shadow-unique-xl {
+    box-shadow: 
+      0 25px 50px -12px rgba(139, 92, 246, 0.25),
+      0 0 0 1px rgba(139, 92, 246, 0.05);
+  }
+  
+  /* Gradient text with unique colors */
+  .text-gradient {
+    @apply bg-gradient-to-r from-purple-600 via-pink-600 to-orange-500 bg-clip-text text-transparent;
+  }
+  
+  /* Chat bubble with unique shape */
+  .chat-bubble-user {
+    clip-path: polygon(0% 0%, 100% 0%, 100% 92%, 95% 100%, 0% 100%);
+  }
+  
+  .chat-bubble-assistant {
+    clip-path: polygon(5% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 8%);
+  }
+  
+  /* Unique animations */
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px) scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+  
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+  
+  @keyframes pulse-glow {
+    0%, 100% {
+      box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
+    }
+    50% {
+      box-shadow: 0 0 30px rgba(139, 92, 246, 0.5);
+    }
+  }
+  
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+  
+  .animate-fade-in {
+    animation: fadeInUp 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+  
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+  
+  /* Unique form card styling */
+  .form-card {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.98) 100%);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(139, 92, 246, 0.1);
+    position: relative;
+  }
+  
+  .form-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #8b5cf6 0%, #ec4899 50%, #f97316 100%);
+    border-radius: 2px 2px 0 0;
+  }
+  
+  /* Unique button styles */
+  .btn-primary {
+    @apply bg-gradient-to-r from-purple-600 via-pink-600 to-orange-500 text-white font-semibold;
+    background-size: 200% 100%;
+    transition: all 0.3s ease;
+  }
+  
+  .btn-primary:hover {
+    background-position: right center;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(139, 92, 246, 0.3);
+  }
+  
+  /* Unique input styling */
+  .input-unique {
+    @apply border-2 border-purple-200 bg-white/80 backdrop-blur-sm;
+    transition: all 0.3s ease;
+  }
+  
+  .input-unique:hover {
+    @apply border-purple-300 bg-white;
+    box-shadow: 0 4px 12px rgba(139, 92, 246, 0.1);
+  }
+  
+  .input-unique:focus {
+    @apply border-purple-500 bg-white;
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1), 0 4px 12px rgba(139, 92, 246, 0.15);
+  }
+}
